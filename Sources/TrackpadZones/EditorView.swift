@@ -130,7 +130,7 @@ struct EditorView: View {
         VStack(spacing: 8) {
             ForEach(Templates.all) { template in
                 HStack(spacing: 8) {
-                    Text(template.title).lineLimit(1)
+                    Text(template.title).lineLimit(1).help(template.detail)
                     Spacer(minLength: 16)
                     Button("Replace") { apply(template, replace: true) }
                         .accessibilityLabel("Replace layout with \(template.title)")

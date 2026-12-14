@@ -2,13 +2,29 @@
 
 [Back to Ondo](../README.md) · [Security and privacy](../SECURITY.md)
 
+## Number pad modes
+
+On a fresh install, **Numpad · Direct** sends digits and the decimal point to the focused field as you tap. **⌫** deletes in that field. Releasing the activation keys or pressing **Esc** closes the panel without sending anything else.
+
+Choose **Edit zones → Profile → New profile** to keep your old layout. In **Templates**, click **Replace** next to **Numpad · Buffered** if you prefer to check a number before entering it.
+
+<p align="center">
+  <a href="media/number-buffered.mp4">
+    <img src="media/number-buffered.webp" width="744" alt="Buffered mode collects 129.6 above the keypad. The document changes only after the panel closes.">
+  </a>
+</p>
+
+In Buffered mode, **⌫** edits the number in Ondo and **Esc** discards it. By default releasing the keys types the number once. Select the input field and use **When you let go** to change that behavior. Both templates keep the volume and brightness sliders on the left.
+
+[Watch Direct](media/desktop.mp4) · [Watch Buffered](media/number-buffered.mp4)
+
 ## Slider appearance
 
 Select a slider under **Zones**. Pick **Wave** for a moving signal or **Tide** for a filled level. Each zone has its own style and direction. Vertical sliders increase from bottom to top, horizontal sliders from left to right. Changing the style keeps the touch area in place. Older profiles use Wave by default.
 
 For two stacked horizontal sliders, add an empty page and open **Templates**, then click **Replace** next to **Volume & brightness · horizontal**. Use **Preview** to check live system readings. A dash means no value was available. Preview does not execute slider scripts.
 
-Use **Add page** before choosing **Replace** to keep your current layout. **Numpad + volume & brightness** places two horizontal sliders beside the number pad. **Media & windows** pairs vertical sliders with playback controls and window shortcuts. Its track title comes from Music when available and may require macOS Automation access. The artwork is decorative.
+Use **Add page** before choosing **Replace** to keep your current layout. **Media & windows** pairs vertical sliders with playback controls and window shortcuts. Its track title comes from Music when available and may require macOS Automation access. The artwork is decorative.
 
 [Watch the vertical sliders in action](media/media-controls.mp4)
 
@@ -18,7 +34,7 @@ Use the **Page** picker above the canvas to edit a page. **Add page** creates an
 
 Add a **Swipe zone** to a page to navigate with one finger. Its defaults are swipe left → next page and swipe right → previous page, wrapping at either end. The inspector lets you assign actions to all four directions and adjust the movement distance. Buttons and grid cells can also run **Overlay → Next page / Previous page / Go to page**. The last option provides a page picker.
 
-Page changes cancel captured gestures. Fingers already down must lift before triggering the new page. The input field buffer is shared between pages. Existing version 1 profiles migrate to a single **Main** page, preserving their zones and actions. Exports now use version 3. Version 2 layouts retain their pages. The original single profile file stays untouched. The library is saved on the first edit.
+Page changes cancel captured gestures. Fingers already down must lift before triggering the new page. Buffered input is shared between pages. Direct keys bypass the buffer. Existing version 1 profiles migrate to a single **Main** page, preserving their zones and actions. Exports now use version 3. Version 2 layouts retain their pages. The original single profile file stays untouched. The library is saved on the first edit.
 
 ## Profiles and gestures
 

@@ -10,9 +10,10 @@ final class SliderAppearanceTests: XCTestCase {
         XCTAssertEqual(engine.hitTest(x: 0.25, y: 0.25)?.slider?.source, .volume)
         XCTAssertEqual(engine.hitTest(x: 0.25, y: 0.75)?.slider?.source, .brightness)
         let grid = try XCTUnwrap(profile.zones.first { $0.kind == .grid })
-        let input = try XCTUnwrap(profile.zones.first { $0.kind == .input })
-        XCTAssertEqual(input.rect.x, grid.rect.x)
-        XCTAssertLessThanOrEqual(input.rect.maxY, grid.rect.y)
+        XCTAssertNil(profile.inputConfig)
+        XCTAssertFalse(profile.zones.contains { $0.kind == .input })
+        XCTAssertEqual(grid.rect.y, tracks[0].rect.y)
+        XCTAssertEqual(grid.rect.maxY, tracks[1].rect.maxY, accuracy: 1e-8)
         for i in 0..<12 {
             let x = grid.rect.x + (Double(i % 3) + 0.5) * grid.rect.w / 3
             let y = grid.rect.y + (Double(i / 3) + 0.5) * grid.rect.h / 4

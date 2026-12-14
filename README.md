@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="docs/media/ondo-demo.mp4">
-    <img src="docs/media/ondo-showcase.webp" width="744" alt="Adjusting volume and brightness and typing 129.6, with the media panel and a close-up of the Reopen tab shortcut below. Open the full demo.">
+    <img src="docs/media/ondo-showcase.webp" width="744" alt="Adjusting volume and brightness and tapping the full-height number pad, with the media panel and a close-up of the Reopen tab shortcut below. Open the full demo.">
   </a>
 </p>
 
@@ -18,27 +18,32 @@
   <a href="docs/guide.md">Guide</a>
 </p>
 
-<p align="center"><sub>macOS 13+ · Source preview 0.6.0 · Demos use native views and simulated touches.</sub></p>
+<p align="center"><sub>macOS 13+ · Source preview 0.7.0 · Demos use native views and simulated touches.</sub></p>
 
 ## Use Ondo on your desktop
 
-Select the number you want to replace. Hold **fn + Control** and tap **1 → 2 → 9 → . → 6** on the trackpad. The number builds up on the panel while the document stays in focus.
+Select a number in your document and hold **fn + Control**. With **Direct**, each tap types straight into the active field. In the clip, the rider enters `129.5`, taps **⌫** and fixes the distance to `129.6` while the panel stays open.
 
 <p align="center">
   <a href="docs/media/desktop.mp4">
-    <img src="docs/media/desktop.webp" width="744" alt="The Ondo number pad opens beside a cycling log on macOS. Once it closes, 129.6 replaces the selected distance in the document.">
+    <img src="docs/media/desktop.webp" width="744" alt="The Ondo number pad opens beside a cycling log on macOS. The distance updates with each tap, including Backspace.">
   </a>
 </p>
 
-Release the keys to enter `129.6` and return to the pointer. To cancel, press **Esc** before releasing. [Watch the desktop clip · 8s](docs/media/desktop.mp4)
+Release the keys to return to the pointer. **Esc** closes the panel and keeps what you typed. [Watch the desktop clip · 8s](docs/media/desktop.mp4)
 
 ## Pick a layout
 
-Choose **Edit zones** in the menu bar, then **Profile → New profile** to keep your current layout. Open **Templates**, click **Replace** beside **Numpad + volume & brightness** and click the eye to preview it.
+Choose **Edit zones** in the menu bar, then **Profile → New profile** to keep your current layout. Open **Templates**, click **Replace** beside your preferred number pad and click the eye to preview it.
+
+- **Numpad · Direct** is the default on a fresh install. All four rows fill the panel height. Hold **⌫** to delete repeatedly in the active app.
+- **Numpad · Buffered** lets you check the number in Ondo first. Release to type it, or press **Esc** to discard it. [See how Buffered works](docs/guide.md#number-pad-modes).
+
+Existing profiles keep their original bindings when you update.
 
 <p align="center">
   <a href="docs/media/template.mp4">
-    <img src="docs/media/template.webp" width="744" alt="Choosing the number pad template and previewing the finished panel. Open the setup video.">
+    <img src="docs/media/template.webp" width="744" alt="Choosing Numpad Direct and previewing the finished panel. Open the setup video.">
   </a>
 </p>
 
@@ -72,7 +77,7 @@ Pick **Media & windows** to put volume and brightness on two vertical sliders. S
 
 [Watch the controls in action](docs/media/media-controls.mp4) · [Explore pages, gestures and slider styles](docs/guide.md)
 
-Want this layout only in Music? Choose **Profile → Use this profile in…**, select Music and switch back to your usual profile..
+Want this layout only in Music? Choose **Profile → Use this profile in…**, select Music and switch back to your usual profile.
 
 ## Build and run
 

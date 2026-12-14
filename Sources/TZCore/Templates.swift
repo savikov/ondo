@@ -10,13 +10,18 @@ public struct ProfileTemplate: Identifiable, Sendable {
 /// Ready-made layouts. Each yields zones in normalized trackpad space.
 public enum Templates {
     private static func key(_ combo: String) -> [ActionRef] { [ActionRef("key.press", ["combo": combo])] }
-    private static func digit(_ ch: String) -> Bindings { Bindings(tap: [ActionRef("input.append", ["char": ch])]) }
 
-    /// The video scenario: volume + brightness sliders on the left, 3×4 number pad on the right.
-    public static func numpad(rect: NormRect = NormRect(x: 0.62, y: 0.10, w: 0.36, h: 0.80), layer: Int = 0) -> Zone {
+    public static func numpad(rect: NormRect = NormRect(x: 0.62, y: 0.10, w: 0.36, h: 0.80),
+                              layer: Int = 0, buffered: Bool = false) -> Zone {
         let keys = ["7", "8", "9", "4", "5", "6", "1", "2", "3", "⌫", "0", "."]
-        var cells = keys.map { GridCell(label: $0, bindings: digit($0)) }
-        cells[9] = GridCell(label: "⌫", icon: "delete.left", bindings: Bindings(tap: [ActionRef("overlay.backspace")], autoRepeat: true))
+        let cells = keys.map { label -> GridCell in
+            if label == "⌫" {
+                let actions = buffered ? [ActionRef("overlay.backspace")] : key("delete")
+                return GridCell(label: label, icon: "delete.left", bindings: Bindings(tap: actions, autoRepeat: true))
+            }
+            let action = buffered ? ActionRef("input.append", ["char": label]) : ActionRef("key.type", ["text": label])
+            return GridCell(label: label, bindings: Bindings(tap: [action]))
+        }
         var z = Zone.make(.grid, rect: rect, layer: layer)
         z.label = "Number pad"
         z.grid = GridConfig(rows: 4, cols: 3, cells: cells)
@@ -35,16 +40,26 @@ public enum Templates {
         NormRect(x: x / 560, y: y / 350, w: w / 560, h: h / 350)
     }
 
+    private static func numpadLayout(buffered: Bool) -> [Zone] {
+        let volume = slider(.volume, label: "Volume", icon: "speaker.wave.2.fill",
+                            rect: frame(10, 10, 250, 161), orientation: .horizontal)
+        let brightness = slider(.brightness, label: "Brightness", icon: "sun.max",
+                                rect: frame(10, 179, 250, 161), orientation: .horizontal)
+        let pad = numpad(rect: buffered ? frame(274, 77, 274, 263) : frame(274, 10, 274, 330), buffered: buffered)
+        guard buffered else { return [volume, brightness, pad] }
+        var input = Zone.make(.input, rect: frame(274, 10, 274, 64))
+        input.label = "0"
+        return [input, volume, brightness, pad]
+    }
+
     public static let all: [ProfileTemplate] = [
-        ProfileTemplate(id: "numpad-sliders", title: "Numpad + volume & brightness",
-                        detail: "Horizontal sliders beside a 3×4 number pad and input field.") {
-            var input = Zone.make(.input, rect: frame(274, 10, 274, 64))
-            input.label = "0"
-            let vol = slider(.volume, label: "Volume", icon: "speaker.wave.2.fill",
-                             rect: frame(10, 10, 250, 161), orientation: .horizontal)
-            let bri = slider(.brightness, label: "Brightness", icon: "sun.max",
-                             rect: frame(10, 179, 250, 161), orientation: .horizontal)
-            return [input, vol, bri, numpad(rect: frame(274, 77, 274, 263))]
+        ProfileTemplate(id: "numpad-sliders", title: "Numpad · Direct",
+                        detail: "Type each digit into the active app immediately.") {
+            numpadLayout(buffered: false)
+        },
+        ProfileTemplate(id: "numpad-buffered", title: "Numpad · Buffered",
+                        detail: "Review the number in Ondo. Release to type or press Esc to cancel.") {
+            numpadLayout(buffered: true)
         },
         ProfileTemplate(id: "media-windows", title: "Media & windows",
                         detail: "Vertical sliders, current track in Music, playback and window controls.") {
