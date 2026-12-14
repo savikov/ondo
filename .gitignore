@@ -1,0 +1,12 @@
+.build/
+dist/
+.swiftpm/
+*.xcodeproj
+.DS_Store
+/release/
+.unslop-anything/
+*.p12
+*.p8
+*.key
+.env
+.env.*

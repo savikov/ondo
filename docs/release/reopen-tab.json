@@ -1,0 +1,137 @@
+{
+  "activation": {
+    "modifiers": [
+      "control",
+      "fn"
+    ]
+  },
+  "aspectRatio": 1.6,
+  "id": "BC97B80C-4AA0-4440-BF72-2BDECF584FD9",
+  "name": "Media + Reopen Tab",
+  "overlay": {
+    "animate": true,
+    "borders": "always",
+    "opacity": 0.92,
+    "position": "center",
+    "showTouchDots": true,
+    "theme": "dark",
+    "width": 560
+  },
+  "pages": [
+    {
+      "id": "6BB465CF-C005-4B02-82FE-51C33B7AE61E",
+      "name": "Main"
+    }
+  ],
+  "tuning": {
+    "longPressSeconds": 0.45,
+    "palmSize": 3,
+    "repeatDelay": 0.4,
+    "repeatInterval": 0.08,
+    "tapSlop": 0.06
+  },
+  "version": 3,
+  "zones": [
+    {
+      "bindings": {
+        "autoRepeat": false,
+        "longPress": [],
+        "tap": [
+          {
+            "action": "media.previous",
+            "id": "42B0C4AA-5085-4556-BA0B-D92491F6C8CB",
+            "params": {}
+          }
+        ]
+      },
+      "icon": "backward.fill",
+      "id": "8DC41A1E-1948-4D2C-97E7-8AD94A002241",
+      "kind": "button",
+      "label": "Previous",
+      "layer": 0,
+      "pageID": "6BB465CF-C005-4B02-82FE-51C33B7AE61E",
+      "rect": {
+        "h": 0.4,
+        "w": 0.28,
+        "x": 0.04,
+        "y": 0.3
+      }
+    },
+    {
+      "bindings": {
+        "autoRepeat": false,
+        "longPress": [],
+        "tap": [
+          {
+            "action": "media.playPause",
+            "id": "B6FF919C-E0BD-4AE6-BF77-ECD396CB32C4",
+            "params": {}
+          }
+        ]
+      },
+      "icon": "playpause.fill",
+      "id": "0B76B761-900C-46CA-962B-2C30333D6B95",
+      "kind": "button",
+      "label": "Play / Pause",
+      "layer": 0,
+      "pageID": "6BB465CF-C005-4B02-82FE-51C33B7AE61E",
+      "rect": {
+        "h": 0.4,
+        "w": 0.28,
+        "x": 0.36,
+        "y": 0.3
+      }
+    },
+    {
+      "bindings": {
+        "autoRepeat": false,
+        "longPress": [],
+        "tap": [
+          {
+            "action": "media.next",
+            "id": "2A836DD1-6831-4AB6-993B-4519CD636DD8",
+            "params": {}
+          }
+        ]
+      },
+      "icon": "forward.fill",
+      "id": "16006C37-6DF1-44F8-8933-22D0D4D58E56",
+      "kind": "button",
+      "label": "Next",
+      "layer": 0,
+      "pageID": "6BB465CF-C005-4B02-82FE-51C33B7AE61E",
+      "rect": {
+        "h": 0.4,
+        "w": 0.28,
+        "x": 0.68,
+        "y": 0.3
+      }
+    },
+    {
+      "bindings": {
+        "autoRepeat": false,
+        "longPress": [],
+        "tap": [
+          {
+            "action": "key.press",
+            "id": "56564EE8-98F2-49A5-AC98-8C8ADF26B193",
+            "params": {
+              "combo": "cmd+shift+t"
+            }
+          }
+        ]
+      },
+      "id": "BF6DD6DF-C829-4BF1-8416-F4201C3177F5",
+      "kind": "button",
+      "label": "Reopen tab",
+      "layer": 1,
+      "pageID": "6BB465CF-C005-4B02-82FE-51C33B7AE61E",
+      "rect": {
+        "h": 0.20833333333333326,
+        "w": 0.3333333333333333,
+        "x": 0.3333333333333333,
+        "y": 0.75
+      }
+    }
+  ]
+}
