@@ -13,16 +13,24 @@
 </p>
 
 <p align="center">
-  <a href="docs/media/ondo-demo.mp4"><strong>Watch the demo · 37s</strong></a> ·
+  <a href="docs/media/ondo-demo.mp4"><strong>Watch the demo · 41s</strong></a> ·
   <a href="#build-and-run">Build from source</a> ·
   <a href="docs/guide.md">Guide</a>
 </p>
 
 <p align="center"><sub>macOS 13+ · Source preview 0.6.0 · Demos use native views and simulated touches.</sub></p>
 
-## Try the number pad
+## Use Ondo on your desktop
 
-Open a blank document in TextEdit. Hold **fn + Control** and tap the places on your trackpad that match **1 → 2 → 9 → . → 6** on the panel. Release the keys to type `129.6` into the document and return to the pointer. Press **Esc** before releasing to cancel.
+Select the number you want to replace. Hold **fn + Control** and tap **1 → 2 → 9 → . → 6** on the trackpad. The number builds up on the panel while the document stays in focus.
+
+<p align="center">
+  <a href="docs/media/desktop.mp4">
+    <img src="docs/media/desktop.webp" width="744" alt="The Ondo number pad opens beside a cycling log on macOS. Once it closes, 129.6 replaces the selected distance in the document.">
+  </a>
+</p>
+
+Release the keys to enter `129.6` and return to the pointer. To cancel, press **Esc** before releasing. [Watch the desktop clip · 8s](docs/media/desktop.mp4)
 
 ## Pick a layout
 
@@ -34,7 +42,7 @@ Choose **Edit zones** in the menu bar, then **Profile → New profile** to keep 
   </a>
 </p>
 
-Turn on **Live touches** to check where your fingers land. Actions pause while Ondo is active. Switch back to TextEdit to try the panel.
+Turn on **Live touches** to check where your fingers land. Actions pause while Ondo is active. Switch back to your document to try the panel.
 
 ## Give a shortcut its own button
 
