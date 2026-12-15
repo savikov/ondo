@@ -2,14 +2,6 @@
 
 [Ondo](../README.md) · [Build](#build-and-signing) · [Privacy](../SECURITY.md)
 
-<p align="center">
-  <a href="media/ondo-demo.mp4">
-    <img src="media/ondo-showcase.webp" width="640" alt="The number pad, vertical sliders, playback controls and a custom Reopen tab button.">
-  </a>
-</p>
-
-<p align="center"><a href="media/ondo-demo.mp4">Watch the full walkthrough</a></p>
-
 ## Number pad modes
 
 Both layouts keep volume and brightness on the left. Choose when to send the number.

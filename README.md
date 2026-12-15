@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/media/ondo.png" width="88" alt="Ondo app icon">
+  <img src="docs/media/ondo.png" width="100" alt="Ondo app icon">
 </p>
 
 <h1 align="center">Ondo</h1>
@@ -7,24 +7,35 @@
 <p align="center">Type numbers, adjust volume and run shortcuts from your Mac&nbsp;trackpad.</p>
 
 <p align="center">
-  <a href="docs/media/desktop.mp4">
-    <img src="docs/media/desktop.webp" width="640" alt="Ondo opens over a ride log. Each tap on the number pad updates the distance until it reads 129.6 km.">
+  <a href="docs/media/ondo-demo.mp4">
+    <img src="docs/media/ondo-showcase.webp" width="744" alt="Adjusting volume and brightness and tapping the full-height number pad, with the media panel and a close-up of the Reopen tab shortcut below. Open the full demo.">
   </a>
 </p>
 
 <p align="center">
-  <a href="docs/media/desktop.mp4"><strong>HD&nbsp;demo</strong></a> &nbsp;·&nbsp;
-  <a href="docs/media/desktop-fixed.mp4">Fixed&nbsp;view</a> &nbsp;·&nbsp;
-  <a href="docs/media/ondo-demo.mp4">Walkthrough</a>
+  <a href="docs/media/ondo-demo.mp4"><strong>Full&nbsp;demo&nbsp;·&nbsp;41s</strong></a> ·
+  <a href="#build-and-run">Build</a> ·
+  <a href="docs/guide.md">Guide</a>
 </p>
 
-<p align="center"><sub>macOS&nbsp;13+ · <a href="#build-and-run">Build from source</a> · v0.7.0</sub></p>
+<p align="center"><sub>macOS&nbsp;13+ · Source preview 0.7.0</sub></p>
 
-## Try the number pad
+## Use Ondo on your desktop
 
 1. Click a field in your app and hold **fn + Control**.
 2. Tap the trackpad to type. Hold **⌫** to delete several digits.
 3. Release to move the pointer.
+
+<p align="center">
+  <a href="docs/media/desktop.mp4">
+    <img src="docs/media/desktop.webp" width="744" alt="Ondo opens over a ride log. Each tap on the number pad updates the distance until it reads 129.6 km.">
+  </a>
+</p>
+
+<p align="center">
+  <a href="docs/media/desktop.mp4">Desktop&nbsp;demo</a> ·
+  <a href="docs/media/desktop-fixed.mp4">Watch&nbsp;without&nbsp;zoom</a>
+</p>
 
 Each digit goes straight into your app. **Esc** closes the panel and keeps what you typed.
 
