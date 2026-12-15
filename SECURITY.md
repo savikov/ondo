@@ -1,17 +1,36 @@
 # Security and privacy
 
-Ondo uses macOS Accessibility and Input Monitoring to detect activation keys and act on your behalf. Remove those permissions in System Settings if you stop using the app.
+## macOS permissions
 
-## Profiles are executable configuration
+- **Input Monitoring** lets Ondo detect the keys you hold to open the panel.
+- **Accessibility** lets Ondo type, send shortcuts and move windows.
 
-A profile can type into the frontmost window, send shortcuts, run shell or AppleScript code, open files and send HTTP requests. Script-backed status fields and sliders may run commands when the panel opens. Commands run with your account's permissions. Do not rely on the import dialog as a sandbox.
+If you stop using Ondo, revoke both permissions in **System Settings → Privacy & Security**.
 
-Review the entire JSON before importing it. Cancel if you do not understand an action. Do not store passwords or tokens in a profile. Saved and exported profiles are plain JSON and can include URLs, command arguments and text snippets.
+## Before you import a profile
+
+**Profiles can run commands with your account’s permissions.** A status field or slider can run a script as soon as the panel opens.
+
+Read the entire JSON file before importing it. Cancel the import if you don’t understand an action. The confirmation dialog lets you review the profile, but it can’t isolate commands from your Mac.
+
+Check what each action can do.
+
+- Text and shortcuts go to the frontmost window.
+- Shell commands and AppleScript can open files and launch programs.
+- HTTP actions and scripts can send data over the network.
+
+## Before you share a profile
+
+Saved and exported profiles are plain JSON. Keep passwords and tokens out of them. Check URLs, command arguments and text snippets for private information before sharing.
 
 ## Network access
 
-Local builds do not check for updates. HTTP actions use a separate ephemeral session with cookie storage, credential storage and response caching disabled. Prefer HTTPS. A custom command can use its own network clients. Distribution builds can offer optional Sparkle updates.
+Ondo’s HTTP actions use a temporary session with cookies, credential storage and response caching disabled. Prefer HTTPS. Custom commands can use their own network clients.
+
+Local builds skip update checks. Distribution builds can offer updates through Sparkle.
 
 ## Reporting a concern
 
-Use GitHub private vulnerability reporting if available. Otherwise, open an issue asking for a private contact and omit sensitive details. Include the app version and macOS version. Do not attach real profiles, signing keys, account information or recordings of private windows.
+Use GitHub’s private vulnerability reporting option if it’s available. Otherwise, open an issue asking for a private contact. Keep details of the vulnerability out of public issues.
+
+In your private report, include the Ondo and macOS versions. Leave out real profiles, signing keys, account details and recordings of private windows.

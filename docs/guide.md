@@ -1,63 +1,191 @@
 # Ondo guide
 
-[Back to Ondo](../README.md) · [Security and privacy](../SECURITY.md)
-
-## Number pad modes
-
-On a fresh install, **Numpad · Direct** sends digits and the decimal point to the focused field as you tap. **⌫** deletes in that field. Releasing the activation keys or pressing **Esc** closes the panel without sending anything else.
-
-Choose **Edit zones → Profile → New profile** to keep your old layout. In **Templates**, click **Replace** next to **Numpad · Buffered** if you prefer to check a number before entering it.
+[Ondo](../README.md) · [Build](#build-and-signing) · [Privacy](../SECURITY.md)
 
 <p align="center">
-  <a href="media/number-buffered.mp4">
-    <img src="media/number-buffered.webp" width="744" alt="Buffered mode collects 129.6 above the keypad. The document changes only after the panel closes.">
+  <a href="media/ondo-demo.mp4">
+    <img src="media/ondo-showcase.webp" width="640" alt="The number pad, vertical sliders, playback controls and a custom Reopen tab button.">
   </a>
 </p>
 
-In Buffered mode, **⌫** edits the number in Ondo and **Esc** discards it. By default releasing the keys types the number once. Select the input field and use **When you let go** to change that behavior. Both templates keep the volume and brightness sliders on the left.
+<p align="center"><a href="media/ondo-demo.mp4">Watch the full walkthrough</a></p>
 
-[Watch Direct](media/desktop.mp4) · [Watch Buffered](media/number-buffered.mp4)
+## Number pad modes
+
+Both layouts keep volume and brightness on the left. Choose when to send the number.
+
+### Direct
+
+**Numpad · Direct** is the default on a fresh install. Tap a digit or the decimal point to type it in the active field. Hold **⌫** to keep deleting in that field.
+
+Release the keys or press **Esc** to close the panel. Anything you typed stays in the document.
+
+[Watch Direct](media/desktop.mp4) · [Watch without zoom](media/desktop-fixed.mp4)
+
+### Buffered
+
+**Numpad · Buffered** shows the number above the keys. Use **⌫** to correct it before it reaches your app.
+
+<p align="center">
+  <a href="media/number-buffered.mp4">
+    <img src="media/number-buffered.webp" width="744" alt="The number 129.6 appears above the keys. The document changes only when the panel closes.">
+  </a>
+</p>
+
+Release the keys to enter the number once. Press **Esc** to discard it. To change the release action, select the input field in the editor and open **When you let go**.
+
+[Watch Buffered](media/number-buffered.mp4)
+
+### Switch layouts
+
+1. Choose **Edit zones** from the menu bar.
+2. Select **Profile → New profile** to keep your current layout.
+3. Open **Templates** and click **Replace** beside your preferred number pad.
+
+Updates preserve your bindings.
 
 ## Slider appearance
 
-Select a slider under **Zones**. Pick **Wave** for a moving signal or **Tide** for a filled level. Each zone has its own style and direction. Vertical sliders increase from bottom to top, horizontal sliders from left to right. Changing the style keeps the touch area in place. Older profiles use Wave by default.
+Select a slider under **Zones**. Choose **Wave** for a moving signal or **Tide** for a filled bar. You can change the style and direction of each slider without moving its touch area.
 
-For two stacked horizontal sliders, add an empty page and open **Templates**, then click **Replace** next to **Volume & brightness · horizontal**. Use **Preview** to check live system readings. A dash means no value was available. Preview does not execute slider scripts.
+- Slide up on vertical sliders to increase the value.
+- Slide right on horizontal sliders to increase the value.
 
-Use **Add page** before choosing **Replace** to keep your current layout. **Media & windows** pairs vertical sliders with playback controls and window shortcuts. Its track title comes from Music when available and may require macOS Automation access. The artwork is decorative.
+Older profiles use **Wave** by default.
 
-[Watch the vertical sliders in action](media/media-controls.mp4)
+### Stack two sliders
+
+1. Click **Add page** to keep your layout.
+2. Open **Templates** and click **Replace** for **Volume & brightness · horizontal**.
+3. Click the eye to preview live system values. A dash means there’s no reading.
+
+Preview skips slider scripts. The editor canvas uses sample values.
+
+### Add playback controls
+
+**Media & windows** pairs vertical sliders with playback and window controls. The track title comes from Music and may require Automation access. The artwork is a placeholder.
+
+[Watch the vertical sliders](media/media-controls.mp4)
 
 ## Pages and swipes
 
-Use the **Page** picker above the canvas to edit a page. **Add page** creates an empty page. The **…** button renames, reorders or deletes it. In **Templates**, click **Add** to keep existing zones or **Replace** to replace the current page. Both support Undo and Redo. The first page in the list opens each time you activate the panel.
+The panel opens on the first page. Use the **Page** picker above the canvas to edit another page.
 
-Add a **Swipe zone** to a page to navigate with one finger. Its defaults are swipe left → next page and swipe right → previous page, wrapping at either end. The inspector lets you assign actions to all four directions and adjust the movement distance. Buttons and grid cells can also run **Overlay → Next page / Previous page / Go to page**. The last option provides a page picker.
+- **Add page** creates a blank page. Click **…** to rename, move or delete pages.
+- In **Templates**, **Add** keeps existing zones. **Replace** clears the current page first.
+- **Undo** and **Redo** work with both options.
 
-Page changes cancel captured gestures. Fingers already down must lift before triggering the new page. Buffered input is shared between pages. Direct keys bypass the buffer. Existing version 1 profiles migrate to a single **Main** page, preserving their zones and actions. Exports now use version 3. Version 2 layouts retain their pages. The original single profile file stays untouched. The library is saved on the first edit.
+### Move between pages
+
+Add a **Swipe zone** and swipe with one finger. Swipe left for the next page or right for the previous one. The last page wraps back to the first.
+
+Use the inspector to adjust the swipe distance and assign actions to all four directions. For a button or grid cell, open **Overlay** and choose **Next page**, **Previous page** or **Go to page**. The last option lets you pick a specific page.
+
+Changing pages cancels active gestures. Lift your fingers before using the new page. Buffered input carries over between pages. Direct keys still type straight into your app.
 
 ## Profiles and gestures
 
-* **Profile → New profile** adds an empty layout. Use **Templates** to fill it. Import adds a profile alongside your existing ones. Manual selection changes the default. **Use this profile in…** selects an app by bundle ID. Select your normal default again after creating the app-specific profile. **Disable panel in…** takes priority across profiles. Profile switches end the current gesture and clear the input buffer.
-* **Sticky mode** is optional. Press the full combination twice within 0.4 seconds to open or close. Esc cancels. **Feedback** enables sound and haptics independently.
-* Bind Force Click or two- and three-finger taps on buttons or grid cells. A chord must start on the same device and in the same cell. The first lift resolves the chord. Force Click requires a system stage-2 pressure event and one unambiguous active contact. With competing bindings, ordinary taps fire on release and auto-repeat is disabled.
-* Actions run in list order for each gesture. Reorder with the arrows, insert **Chain → Pause**, or use **Add app condition…** to run a step only in the selected foreground app. A step waits for the previous command to finish, including scripts. Esc while armed cancels remaining steps. It cannot undo completed actions or terminate an already launched external command.
-* **Status** refreshes while visible, at intervals of 0.5 to 3600 seconds. The Music source requires a running Music app and may request Automation access. System sliders use percentages, script sliders use the command’s units. Preview data on the editor canvas is illustrative.
+### Choose a profile for an app
+
+1. Create a layout with **Profile → New profile** and **Templates**, or import a profile.
+2. Choose **Use this profile in…** and select the app.
+3. Switch back to the profile you want everywhere else.
+
+Manual selection sets the default. Ondo matches apps by bundle ID. **Disable panel in…** overrides every profile. Switching profiles ends the current gesture and clears buffered input.
+
+### Keep the panel open
+
+Enable **Sticky mode** and press the full key combination twice within 0.4 seconds. Repeat to close the panel, or press **Esc** to cancel. Under **Feedback**, set sound and haptics separately.
+
+### Use multiple fingers
+
+Use Force Click or tap a button or grid cell with two or three fingers.
+
+- Start all touches on the same trackpad and in the same cell. The first lift triggers the gesture.
+- Force Click requires a stage-two pressure event and one clear contact.
+- When bindings compete, a regular tap fires on release and auto-repeat turns off.
+
+### Run several actions
+
+Ondo runs actions in order. Each step waits for the previous one to finish, including scripts.
+
+- Use the arrows to reorder steps or insert **Chain → Pause** to add a delay.
+- Choose **Add app condition…** to limit a step to one foreground app.
+- Press **Esc** while the panel is open to cancel pending steps.
+
+Completed actions stay in effect. External commands that have already started can keep running.
+
+### Show a live value
+
+**Status** refreshes while visible. Set the interval from 0.5 seconds to one hour. For track details, keep Music open and allow Automation access if prompted.
+
+System sliders show percentages. Script sliders use the units your command returns.
 
 ## Build and signing
 
-The build produces `dist/Ondo.app`. Keep using the same certificate and bundle identifier across builds. Set `TZ_SIGN_IDENTITY` to a certificate name or fingerprint to select one. The build verifies the signed bundle before replacing an older copy. To compare signatures across builds, run `scripts/check_signing.sh`.
+Follow the [build instructions](../README.md#build-and-run) to create `dist/Ondo.app`. The build verifies the signed bundle before replacing your existing copy.
 
-Open **System Settings → Privacy & Security**. Enable **Accessibility** for keyboard and window actions and **Input Monitoring** for the activation keys. Use **Show this app in Finder** if you need to add the bundle manually. Reopen Ondo if macOS asks. The menu shows **Ready** once the input service starts.
+Keep the same certificate and bundle identifier across builds. Set `TZ_SIGN_IDENTITY` to a certificate name or fingerprint to choose a signing identity.
+
+Run `scripts/check_signing.sh` to compare signatures.
+
+### Grant permissions
+
+Open **System Settings → Privacy & Security** and enable both permissions for Ondo.
+
+- **Accessibility** allows typing and window actions.
+- **Input Monitoring** detects the keys you hold to open the panel.
+
+Click **Show this app in Finder** if you need to add the app manually. Reopen Ondo if macOS asks. The menu shows **Ready** once the input service starts.
 
 ## Privacy and compatibility
 
-Profiles stay in `~/Library/Application Support/TrackpadZones/profiles.json` for compatibility with earlier builds. The local build has no analytics or automatic update checks. Actions you configure can send text, launch programs, run commands or make network requests. Review profiles before importing or sharing them. See [SECURITY.md](../SECURITY.md).
+Local builds have no analytics or automatic update checks. Profiles can type text, launch apps, run commands and make network requests. Review them before importing or sharing.
 
-Ondo uses the private MultitouchSupport and DisplayServices frameworks. Compatibility can change with macOS updates. Three- and four-finger gestures may still activate system shortcuts. External displays may not support brightness changes.
+[Read the security notes](../SECURITY.md)
+
+### Trackpads and displays
+
+Ondo uses two private macOS frameworks, MultitouchSupport and DisplayServices. Support can change with macOS updates.
+
+- Three- and four-finger gestures can still trigger system shortcuts.
+- Some external displays don’t support brightness changes.
+
+### Older profiles
+
+Ondo keeps profiles at the same path used by Trackpad Zones.
+
+```text
+~/Library/Application Support/TrackpadZones/profiles.json
+```
+
+- Version 1 layouts move to a single **Main** page with their zones and actions intact.
+- Version 2 layouts keep their pages. New exports use version 3.
+
+Ondo saves the library on your first edit and leaves the original single-profile file untouched.
 
 ## For maintainers
 
-The local build includes no updater. For distribution, run `scripts/prepare_sparkle.sh` to verify and extract the pinned Sparkle release. Run `.build/update-kit/bin/generate_keys` once for a new update channel. Preserve the private key in Keychain. Set `TZ_PUBLIC_KEY` to the public key, `TZ_FEED_URL` to the HTTPS appcast URL, `TZ_VERSION` and an increasing numeric `TZ_BUILD`. Set `TZ_SIGN_IDENTITY` to the Developer ID Application certificate name. `scripts/build_app.sh --distribution` builds separately in `dist/distribution`. Automatic checks require opt-in in the menu.
+Local builds omit the updater. Distribution builds let users opt in to automatic checks from the menu.
 
-Only for an approved public release, set `TZ_NOTARY_PROFILE` to a configured notarytool Keychain profile. `scripts/notarize.sh` builds and submits the ZIP to Apple, staples the ticket and checks the app. Generate the signed appcast using `.build/update-kit/bin/generate_appcast` on the release archives. Hosting the appcast and archives is a separate publishing step.
+### Prepare a distribution build
+
+1. Run `scripts/prepare_sparkle.sh` to verify and extract the pinned Sparkle release.
+2. Run `.build/update-kit/bin/generate_keys` once per channel.
+3. Keep the private key in Keychain and set the variables below.
+4. Run `scripts/build_app.sh --distribution`. The output goes to `dist/distribution`.
+
+| Variable | Value |
+| --- | --- |
+| `TZ_PUBLIC_KEY` | Sparkle public key |
+| `TZ_FEED_URL` | HTTPS appcast URL |
+| `TZ_VERSION` | Release version |
+| `TZ_BUILD` | Increasing build number |
+| `TZ_SIGN_IDENTITY` | Developer ID Application certificate name |
+
+### Publish an approved release
+
+1. Set `TZ_NOTARY_PROFILE` to your notarytool Keychain profile.
+2. Run `scripts/notarize.sh` to build the ZIP, submit it to Apple, staple the ticket and check the app.
+3. Run `.build/update-kit/bin/generate_appcast` on the release archives.
+4. Publish the appcast and archives on your update server.

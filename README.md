@@ -1,99 +1,111 @@
 <p align="center">
-  <img src="docs/media/ondo.png" width="100" alt="Ondo app icon">
+  <img src="docs/media/ondo.png" width="88" alt="Ondo app icon">
 </p>
 
 <h1 align="center">Ondo</h1>
 
-<p align="center">Hold <strong>fn + Control</strong> to turn your Mac trackpad into a control panel.</p>
-
-<p align="center">
-  <a href="docs/media/ondo-demo.mp4">
-    <img src="docs/media/ondo-showcase.webp" width="744" alt="Adjusting volume and brightness and tapping the full-height number pad, with the media panel and a close-up of the Reopen tab shortcut below. Open the full demo.">
-  </a>
-</p>
-
-<p align="center">
-  <a href="docs/media/ondo-demo.mp4"><strong>Watch the demo · 41s</strong></a> ·
-  <a href="#build-and-run">Build from source</a> ·
-  <a href="docs/guide.md">Guide</a>
-</p>
-
-<p align="center"><sub>macOS 13+ · Source preview 0.7.0 · Demos use native views and simulated touches.</sub></p>
-
-## Use Ondo on your desktop
-
-Select a number in your document and hold **fn + Control**. With **Direct**, each tap types straight into the active field. In the clip, the rider enters `129.5`, taps **⌫** and fixes the distance to `129.6` while the panel stays open.
+<p align="center">Type numbers, adjust volume and run shortcuts from your Mac&nbsp;trackpad.</p>
 
 <p align="center">
   <a href="docs/media/desktop.mp4">
-    <img src="docs/media/desktop.webp" width="744" alt="The Ondo number pad opens beside a cycling log on macOS. The distance updates with each tap, including Backspace.">
+    <img src="docs/media/desktop.webp" width="640" alt="Ondo opens over a ride log. Each tap on the number pad updates the distance until it reads 129.6 km.">
   </a>
 </p>
 
-Release the keys to return to the pointer. **Esc** closes the panel and keeps what you typed. [Watch the desktop clip · 8s](docs/media/desktop.mp4)
+<p align="center">
+  <a href="docs/media/desktop.mp4"><strong>HD&nbsp;demo</strong></a> &nbsp;·&nbsp;
+  <a href="docs/media/desktop-fixed.mp4">Fixed&nbsp;view</a> &nbsp;·&nbsp;
+  <a href="docs/media/ondo-demo.mp4">Walkthrough</a>
+</p>
+
+<p align="center"><sub>macOS&nbsp;13+ · <a href="#build-and-run">Build from source</a> · v0.7.0</sub></p>
+
+## Try the number pad
+
+1. Click a field in your app and hold **fn + Control**.
+2. Tap the trackpad to type. Hold **⌫** to delete several digits.
+3. Release to move the pointer.
+
+Each digit goes straight into your app. **Esc** closes the panel and keeps what you typed.
+
+<sub>The demo uses native Ondo controls, a simulated desktop and replayed&nbsp;touches.</sub>
 
 ## Pick a layout
 
-Choose **Edit zones** in the menu bar, then **Profile → New profile** to keep your current layout. Open **Templates**, click **Replace** beside your preferred number pad and click the eye to preview it.
+**Direct** is the default. Each tap types in your app.\
+**Buffered** lets you check the number first. Release to type it or press **Esc** to discard it.
 
-- **Numpad · Direct** is the default on a fresh install. All four rows fill the panel height. Hold **⌫** to delete repeatedly in the active app.
-- **Numpad · Buffered** lets you check the number in Ondo first. Release to type it, or press **Esc** to discard it. [See how Buffered works](docs/guide.md#number-pad-modes).
+[Compare the two modes](docs/guide.md#number-pad-modes)
 
-Existing profiles keep their original bindings when you update.
+Use a new profile to keep your current layout.
+
+1. Open Ondo in the menu bar and choose **Edit zones**.
+2. Select **Profile → New profile**.
+3. Open **Templates** and click **Replace** beside the layout you want.
 
 <p align="center">
   <a href="docs/media/template.mp4">
-    <img src="docs/media/template.webp" width="744" alt="Choosing Numpad Direct and previewing the finished panel. Open the setup video.">
+    <img src="docs/media/template.webp" width="744" alt="Choosing Numpad · Direct in Templates and previewing the layout.">
   </a>
 </p>
 
-Turn on **Live touches** to check where your fingers land. Actions pause while Ondo is active. Switch back to your document to try the panel.
+Click the eye to preview the panel. Turn on **Live touches** to see where your fingers land. Ondo pauses actions while you edit. Switch back to your app to try the layout.
 
-## Give a shortcut its own button
+## Reopen a closed tab
 
-Closed a browser tab by mistake? Add a button below the playback controls to reopen it.
-
-1. In a new profile, apply the **Media** template. Select **Button** and drag a rectangle below the controls.
-2. Set **Label** to `Reopen tab`. Under **On tap → Press key / shortcut**, replace `return` with `cmd+shift+t`.
-3. Switch to your browser, close a test tab, then hold **fn + Control** and tap the new button.
+1. Start with **Media** in a new profile.
+2. Choose **Button** and draw a rectangle below the playback controls.
+3. Set **Label** to `Reopen tab`.
+4. Under **On tap**, choose **Press key / shortcut** and replace `return` with `cmd+shift+t`.
 
 <p align="center">
   <a href="docs/media/reopen-tab.mp4">
-    <img src="docs/media/reopen-tab.webp" width="744" alt="Drawing a Reopen tab button and assigning Command Shift T. Open the shortcut video.">
+    <img src="docs/media/reopen-tab.webp" width="744" alt="Drawing a button and assigning Command Shift T to reopen a browser tab.">
   </a>
 </p>
 
-[View the example profile](docs/release/reopen-tab.json). Save the JSON and choose **Profile → Import** to add it alongside your own layouts. Review profiles before importing them, since actions can run commands.
+Close a test tab in your browser. Hold **fn + Control** and tap your button to reopen the tab.
 
-## Control music and windows
+[Get the example profile](docs/release/reopen-tab.json)
 
-Pick **Media & windows** to put volume and brightness on two vertical sliders. Slide up to increase either value, tap to pause playback, or move the active window to the left half of the screen.
+Save the JSON and choose **Profile → Import**. Check the file first. Profiles can run commands.
+
+## Music and windows
+
+Choose **Media & windows** to adjust volume, pause a song or move the active window.
 
 <p align="center">
   <a href="docs/media/media-controls.mp4">
-    <img src="docs/media/media-controls.webp" width="744" alt="Vertical controls for volume and brightness next to playback and window buttons. Open the media controls video.">
+    <img src="docs/media/media-controls.webp" width="744" alt="Two vertical sliders next to playback controls and buttons for placing windows.">
   </a>
 </p>
 
-[Watch the controls in action](docs/media/media-controls.mp4) · [Explore pages, gestures and slider styles](docs/guide.md)
+To use this layout only in Music, open **Profile** and click **Use this profile in…**. Choose Music, then switch back to your usual profile.
 
-Want this layout only in Music? Choose **Profile → Use this profile in…**, select Music and switch back to your usual profile.
+[Explore gestures, pages and sliders](docs/guide.md)
 
 ## Build and run
 
-You need a compatible trackpad, the Xcode command line tools and an Apple Development signing identity. This preview ships as source.
+Ondo ships as source. You’ll need a compatible trackpad, the Xcode Command Line Tools and an Apple Development signing identity.
 
 ```bash
 swift test
 scripts/build_app.sh --run
 ```
 
-Open **System Settings → Privacy & Security** and enable **Accessibility** for keyboard and window actions and **Input Monitoring** for the activation keys. Use **Show this app in Finder** to locate `dist/Ondo.app` if needed. Reopen Ondo if macOS asks. Look for **Ready** in the menu bar.
+Open **System Settings → Privacy & Security** and enable both permissions for Ondo.
 
-Keep the same signing identity and bundle identifier across builds. [Build and compatibility notes](docs/guide.md#build-and-signing) · [Security and privacy](SECURITY.md)
+- **Accessibility** lets Ondo type and move windows.
+- **Input Monitoring** lets Ondo detect the activation keys.
+
+If Ondo is missing, click **Show this app in Finder** and add `dist/Ondo.app` manually. Reopen Ondo if macOS asks. Look for **Ready** in the menu bar.
+
+[Build and signing](docs/guide.md#build-and-signing) · [Security and privacy](SECURITY.md)
 
 ## Feedback
 
-Found a bug or have a layout idea? [Open an issue](https://github.com/savikov/ondo/issues/new/choose) or [message me on Telegram](https://t.me/savikov). For bugs, include your macOS version, trackpad model and steps to reproduce. [Report security concerns privately](SECURITY.md#reporting-a-concern).
+For bugs, include your macOS version, trackpad model and steps to reproduce the issue.
 
-Ondo is developed by [Smokin'SexyDrew](https://t.co/w948AYxyPh) and released under the [MIT license](LICENSE).
+[Open an issue](https://github.com/savikov/ondo/issues/new) · [Security reports](SECURITY.md#reporting-a-concern)
+
+By [Smokin'SexyDrew](https://t.co/w948AYxyPh) · [Telegram](https://t.me/savikov) · [MIT](LICENSE)
