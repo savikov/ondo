@@ -28,12 +28,12 @@
 
 <p align="center">
   <a href="docs/media/desktop.mp4">
-    <img src="docs/media/desktop.webp" width="744" alt="Ondo opens over a ride log. Each tap on the number pad updates the distance until it reads 129.6 km.">
+    <img src="docs/media/desktop.webp" width="744" alt="Ondo brightens the screen, enters 129.6 km in a ride log and turns up the volume while a song plays.">
   </a>
 </p>
 
 <p align="center">
-  <a href="docs/media/desktop.mp4">Desktop&nbsp;demo</a> ·
+  <a href="docs/media/desktop.mp4">Desktop&nbsp;demo&nbsp;·&nbsp;15s</a> ·
   <a href="docs/media/desktop-fixed.mp4">Watch&nbsp;without&nbsp;zoom</a>
 </p>
 
