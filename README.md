@@ -117,6 +117,6 @@ If Ondo is missing, click **Show this app in Finder** and add `dist/Ondo.app` ma
 
 For bugs, include your macOS version, trackpad model and steps to reproduce the issue.
 
-[Open an issue](https://github.com/savikov/ondo-trackpad-shortcuts-for-mac/issues/new) · [Security reports](SECURITY.md#reporting-a-concern)
+[Open an issue](https://github.com/savikov/ondo/issues/new) · [Security reports](SECURITY.md#reporting-a-concern)
 
 By [Smokin'SexyDrew](https://t.co/w948AYxyPh) · [Telegram](https://t.me/savikov) · [MIT](LICENSE)
