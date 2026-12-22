@@ -44,6 +44,7 @@ final class AppModel: ObservableObject {
     private var saveWork: DispatchWorkItem?
     private var previewing = false
     private var editorOpen = false
+    private var menuOpen = false
     private var pendingSliderReads: [UUID: UUID] = [:]
     private var appObservers: [NSObjectProtocol] = []
 
@@ -102,7 +103,7 @@ final class AppModel: ObservableObject {
         appObservers.append(notifications.addObserver(forName: NSApplication.didResignActiveNotification,
                                                       object: nil, queue: .main) { [weak self] _ in
             self?.updateEditorPreview()
-            self?.mode.isSuspended = self?.excluded == true
+            self?.updateSuspension()
         })
         appObservers.append(notifications.addObserver(forName: NSApplication.willTerminateNotification,
                                                       object: nil, queue: .main) { [weak self] _ in self?.flushSave() })
@@ -379,7 +380,7 @@ final class AppModel: ObservableObject {
         guard let app, app.processIdentifier != ProcessInfo.processInfo.processIdentifier else { return }
         let id = library.target(for: app.bundleIdentifier)
         excluded = id == nil
-        mode.isSuspended = excluded || (NSApp?.isActive ?? false)
+        updateSuspension()
         if let id { activateProfile(id) }
         else { dispatcher.cancelPending() }
     }
@@ -434,6 +435,16 @@ final class AppModel: ObservableObject {
         editorPreviewState.snapshot = engine.snapshot
         overlayState.snapshot = engine.snapshot
         if isArmed { startLiveValues() }
+    }
+
+    func setMenuOpen(_ open: Bool) {
+        menuOpen = open
+        if open { dispatcher.cancelPending() }
+        updateSuspension()
+    }
+
+    private func updateSuspension() {
+        mode.isSuspended = menuOpen || excluded || (NSApp?.isActive ?? false)
     }
 
     func setEditorOpen(_ on: Bool) {
