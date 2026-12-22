@@ -159,7 +159,7 @@ struct MenuContent: View {
                 #endif
             }
         }
-        .overlay { shape.strokeBorder(.primary.opacity(0.10)).allowsHitTesting(false) }
+        .clipShape(shape)
     }
 
     private func row(_ title: String, _ symbol: String, _ hint: String? = nil) -> some View {
