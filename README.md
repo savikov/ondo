@@ -2,7 +2,7 @@
   <img src="docs/media/ondo.png" width="100" alt="Ondo app icon">
 </p>
 
-<h1 align="center">Ondo</h1>
+<h1 align="center">Ondo&nbsp;— Trackpad shortcuts for&nbsp;Mac</h1>
 
 <p align="center">Type numbers, adjust volume and run shortcuts from your Mac&nbsp;trackpad.</p>
 
